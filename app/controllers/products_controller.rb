@@ -9,8 +9,11 @@ class ProductsController < ApplicationController
 
   def add_to_cart
     @product = Product.find(params[:id])
-    current_cart.add_product_to_cart(@product)
-    flash[:notice] = "成功將加入購物車"
+    if !current_cart.products.include?(@product)
+      current_cart.add_product_to_cart(@product)
+    else
+      flash[:notice] = "你已成功將 #{@product.title} 加入購物車"
+    end
     redirect_to :back
   end
 
