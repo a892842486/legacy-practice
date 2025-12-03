@@ -36,6 +36,9 @@ class Order < ApplicationRecord
       transitions from: :paid, to: :shipping
     end
     event :deliver do
+      transitions from: :shipping, to: :shipped
+    end
+    event :return_good do
       transitions from: :shipped, to: :good_returned
     end
     event :cancel_order do
